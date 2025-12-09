@@ -1,0 +1,76 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+ CASE 8: A complex hetero polysaccharide
+                                           
+ The pectin RGII                             
+
+Supporting literature:
+----------------------
+Engelsen, Cros, Mackie & Pérez,
+A molecular builder for carbohydrates. Application to polysaccharides
+and complex carbohydrates, 
+Biopolymers (1996), 39, 417-433.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id RGII
+SET title "The pectin RGII molecule"
+/* SET debug */
+
+/* Describe the primary structure of the RGII */
+PRIMARY
+ <aDGalpA>    (1:4;   57.7; 119.1)
+ <aDGalpA>    (1:4;   67.5;  99.1)         /*2*/
+ <aDGalpA>    (1:4;   97.8;  83.1)
+ <aDGalpA>    (1:4;   64.8;  93.7)
+ <aDGalpA>    (1:4;   80.8;  94.8)
+ <aDGalpA>    (1:4;   80.7; 102.0)
+ <aDGalpA>    (1:4;   75.1; 102.3)
+ <aDGalpA>    (1:4;   93.5; 177.9)
+ <aDGalpA>    (1:4;  100.0; 160.0)
+ <aDGalpA>                                 /*10*/
+ <<aDGalp>    (1:2;   61.5;   42.9)   /* chain A start */
+ <bDGlcp>     (1:4;  -44.5;  -67.4)
+ <aLFucp>     (1:4;  -65.3;  155.5)        /*13*/
+ <bLRhap>     (1:3;   45.3;  175.0; 48.8)  /*14*/
+ <bDApi_1f>   (1:2;  -46.7;  -76.8)        /*15*/
+ <#2>>
+ <<aDXylp_2OMe> (1:3;  141.5;  -86.4)
+ <#13>>
+ <<aDGalpA>   (1:2;   90.5; -149.8)
+ <#14>>
+ <<bDGalpA>   (1:3;  -76.3; -163.6)
+ <#14>>                               /* chain A end */
+ <<bLAraf>    (1:2;   61.2; -128.9)   /* chain B start */
+ <aLRhap>     (1:2; -145.5; -151.8)
+ <aLArap>     (1:4;  -65.6;  128.6)
+ <bDGalp>     (1:2;  -65.9;  162.8)
+ <aLAcefA>    (1:3;  -79.6;  175.4)
+ <bLRhap>     (1:3;  166.3;  173.8; -178.4)
+ <bDApi_1f>   (1:2;  -43.6;  -56.2)         /*25*/
+ <#5>>
+ <<aLRhap>    (1:3; -173.3;   67.0)
+ <#21>>
+ <<aLFucp_2OMe>(1:2;  -57.5;  -81.5)    /* chain B end */
+ <#22>>
+ <<aLRhap>    (1:4;  -50.1; -176.2)    /* chain C */
+ <bDKdop>     (2:3;   59.5;   91.6)
+ <#6>>
+ <<bLAraf>    (1:5;   74.3;  138.1)    /* chain D */
+ <bDDhap>     (2:3;   74.0;  177.6)
+ <#4>>
+ <<aLAraf>    (1:3; -163.1; 86.2)      /* chain E */
+ <#3>>
+STOP
+
+/* Build the RGII structure */
+BUILD
+
+/* Generate the internal coordinates */
+GENERATE internal
+
+/* Save the coordinates in SYBYL format */ 
+WRITE coord SYBYL "case_8.mol2"
+
+END
+!

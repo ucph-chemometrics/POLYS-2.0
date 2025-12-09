@@ -1,0 +1,43 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+  CASE 4: A nonasaccharide alpha-glucan       
+
+Supporting literature:
+----------------------
+Damager, Engelsen, Blennow, Møller & Motawia, 
+First principles insight into the alpha-glucan structures of starch: 
+Their synthesis, conformation and hydration, 
+Chemical Reviews (2010), 110(4), 2049-2080.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id NONAMER
+SET title "A complex alpha-glucan oligomer"
+
+/* Describe the primary structure of the trisaccharide */
+PRIMARY
+ [<aDGlcpGG>] 5 (1:4; 92.0; -142.0)  
+ <aDGlcp_OMe>                        /*6*/
+<<aDGlcpGG>  (1:4; 92.0; -142.0)      /*7*/
+ <aDGlcpGG>  (1:4; 92.0; -142.0)      /*8*/
+ <aDGlcpGG>  (1:6; 71.4; 165.2; 75.7) /*9*/
+<#3>>
+STOP
+
+/* Build the nonasaccharide */
+BUILD
+
+/* Generate the internal coordinates */
+GENERATE internal
+
+/* Read the default force field parameters */
+READ param 
+
+/* Evaluate the potential energy */
+ENER
+
+/* Save the coordinates in SYBYL format */ 
+WRITE coord SYBYL "case_4.mol2"
+
+END
+!

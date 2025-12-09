@@ -1,0 +1,53 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+  CASE 32: Build a branched pentasaccharide and energy minimize
+           the structure in dihedral space (require only torsional and
+           nonbonded potentials) 
+
+Supporting literature:
+----------------------
+Corzana, Motawia, Hervé du Penhoat, van den Berg, Blennow, 
+S. Pérez & S.B. Engelsen, The hydration of the amylopectin branch point. 
+Evidence of restricted conformational diversity of the alpha(1->6) linkage, 
+Journal of the American Chemical Society (2004), 126(40), 13144-13155.
+
+Damager, Engelsen, Blennow, Møller & Motawia, 
+First principles insight into the alpha-glucan structures of starch: 
+Their synthesis, conformation and hydration, 
+Chemical Reviews (2010), 110(4), 2049-2080.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id BRANCHPOINT
+SET title "Build a pentasaccharide"
+
+/* Describe the primary structure of the pentasaccharide */
+PRIMARY
+ <aDGlcpGG> (1:4; 92.0; -142.0)       /*1*/
+ <aDGlcpGG> (1:4; 92.0; -142.0)       /*2*/
+ <aDGlcp_OMe>                         /*3*/
+<<aDGlcpGG> (1:4; 92.0; -142.0)       /*4*/
+ <ADGlcpGG> (1:6; 71.4; 165.2; 75.7)  /*5*/
+<#2>>
+STOP
+
+/* Build the pentasaccharide */
+BUILD
+
+/* Generate the internal coordinates */
+GENERATE internal rotbond
+
+/* Read the default force field parameters */
+READ param 
+
+/* Evaluate the potential energy */
+ENER
+
+/* Minimize the energy in dihedral space */
+MINI dihed grdtol=0.001 enetol=0.0 maxit=1000 maxfun=10000 noise
+
+/* Save the coordinates in SYBYL format */ 
+WRITE coord SYBYL "case_32.mol2"
+
+END
+!

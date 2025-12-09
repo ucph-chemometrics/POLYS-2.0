@@ -1,0 +1,129 @@
+$POLYS_DIR/polys << ! 
+/*********************************************************************
+   CASE 9:
+   This is an example input file building a highly complex 
+   carbohydrate. It is actually a repeating side chain found 
+   in a fish egg protein (Paralichthys olivaceus).
+   
+   With (p=q=r=s=t4) it has 135 residues and 3455 atoms (26489 Da)
+
+Supporting literature:
+----------------------
+T.Taguchi, A. Seko, K.Kitajima, S.Inoue, T.Iwamatsu, K.-H.Khoo,
+H.R. Morris, A.Dell and Y.Inoue, J. Biol. Chem., 268(4), 2353 (1993)
+
+Engelsen, Cros, Mackie & Pérez,
+A molecular builder for carbohydrates. Application to polysaccharides
+and complex carbohydrates, 
+Biopolymers (1996), 39, 417-433.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET title "A complex MEGA polysaccharide"
+SET id MEGA
+/* SET debug */
+
+/* then build the polysaccharide */
+PRIMARY    
+  <aNeupA>      (2:3;65.0;105.0)           /* sidechain P - PPPPPPPPPPPPPPP */
+  <bDGalp>      (1:4;-50.0;90.0) 
+  <bDGalp>      (1:4;-75.0;-105.0)         /* Pa (3) */
+[ <bDGlcpNAc>   (1:3;-85.0;60.0)
+  <bDGalp>      (1:4;-75.0;-105.0)
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#4>>
+    <<aNeupA>   (2:3;65.0;105.0)
+    <bDGalp>    (1:4;-50.0;90.0)
+    <#5>>   ] 4 (1:4;-75.0;-105.0)         /* p = 4 */
+  <bDGlcpNAc>   (1:6;-65.0;-110.0;60.0)    /* Pb (4+p*5) */
+  <aDManp>      (1:6;70.0;-170.0;-60.0)    /* jct 1 (5+p*5) */
+  <bDManp>      (1:4;-75.0;-110.0)         /* jct 2 (6+p*5) */
+  <bDGlcpNAc>   (1:4;-85.0;-105.0)
+  <bDGlcpNAc>                              /* jct Asn -     PPPPPPPPPPPPPPP */
+    <<aNeupA>   (2:3;65.0;105.0)
+    <#3>>                                  /* to Pa */
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#24>>                                 /* to Pb */
+  <<aNeupA>     (2:3;65.0;105.0)           /* sidechain Q - QQQQQQQQQQQQQQQ */ 
+  <bDGalp>      (1:4;-50.0;90.0)
+  <bDGalp>      (1:4;-75.0;-105.0)         /* Qa (13+p*5) */
+[ <bDGlcpNAc>   (1:3;-85.0;60.0) 
+  <bDGalp>      (1:4;-75.0;-105.0)
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#34>>
+    <<aNeupA>   (2:3;65.0;105.0)
+    <bDGalp>    (1:4;-50.0;90.0)
+    <#35>> ] 4  (1:4;-75.0;-105.0)         /* q = 4 */
+  <bDGlcpNAc>   (1:4;-110.0;-155.0)        /* Qb (14+(p+q)*5) */
+  <#25>>                                   /* to jct 1    - QQQQQQQQQQQQQQQ */
+    <<aNeupA>   (2:3;65.0;105.0)
+    <#33>>                                 /* to Qa */
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#54>>                                 /* to Qb */
+  <<aNeupA>     (2:3;65.0;105.0)           /* sidechain R - RRRRRRRRRRRRRRR */ 
+  <bDGalp>      (1:4;-50.0;90.0)
+  <bDGalp>      (1:4;-75.0;-105.0)         /* Ra (19+(p+q)*5) */
+[ <bDGlcpNAc>   (1:3;-85.0;60.0)
+  <bDGalp>      (1:4;-75.0;-105.0)
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#60>>
+    <<aNeupA>   (2:3;65.0;105.0)
+    <bDGalp>    (1:4;-50.0;90.0)
+    <#61>> ] 4  (1:4;-75.0;-105.0)         /* r = 4 */
+  <bDGlcpNAc>   (1:2;-90.0;160.0)          /* Rb (20+(p+q+r)*5) */
+  <#25>>                                   /* to jct 1    - RRRRRRRRRRRRRRR */
+    <<aNeupA>   (2:3;65.0;105.0) 
+    <#59>>                                 /* to Ra */
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#80>>                                 /* to Rb */
+  <<aNeupA>     (2:3;65.0;105.0)           /* sidechain S + jct 3 - SSSSSSS */ 
+  <bDGalp>      (1:4;-50.0;90.0)
+  <bDGalp>      (1:4;-75.0;-105.0)         /* Sa (25+(p+q+r)*5) */
+[ <bDGlcpNAc>   (1:3;-85.0;60.0)
+  <bDGalp>      (1:4;-75.0;-105.0)
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#86>>
+    <<aNeupA>   (2:3;65.0;105.0)
+    <bDGalp>    (1:4;-50.0;90.0)
+    <#87>> ] 4  (1:4;-75.0;-105.0)        /* s = 4 */
+  <bDGlcpNAc>   (1:4;-70.0;-110.0)        /* Sb (26+(p+q+r+s)*5) */
+  <aDManp>      (1:3;85.0;175.0)          /* jct 3 (27+(p+q+r+s)*5) */
+  <#26>>                                  /* to jct 2             - SSSSSSS */
+    <<aNeupA>   (2:3;65.0;105.0)
+    <#85>>                                /* to Sa */
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#106>>                               /* to Sb */
+  <<aNeupA>     (2:3;65.0;105.0)          /* sidechain T - TTTTTTTTTTTTTTTT */ 
+  <bDGalp>      (1:4;-50.0;90.0)
+  <bDGalp>      (1:4;-75.0;-105.0)        /* Ta (32+(p+q+r+s)*5) */
+[ <bDGlcpNAc>   (1:3;-85.0;60.0)
+  <bDGalp>      (1:4;-75.0;-105.0)
+    <<aLFucp>   (1:3;-70.0;145.0)
+    <#113>>
+    <<aNeupA>   (2:3;65.0;105.0)
+    <bDGalp>    (1:4;-50.0;90.0)
+    <#114>> ] 4 (1:4;-75.0;-105.0)        /* t = 4 */
+  <bDGlcpNAc>   (1:2;-90.0;160.0)         /* Tb (33+(p+q+r+s+t)*5) */
+  <#107>>                                 /* to jct 3    - TTTTTTTTTTTTTTTT */
+    <<aNeupA>   (2:3;65.0;105.0)
+     <#112>>                               /* to Ta */
+     <<aLFucp>   (1:3;-70.0;145.0)
+     <#133>>                               /* to Tb */
+STOP
+BUILD
+
+/* calculate the time of construction  - it was 8.74 sec on a standard PC in 1995 */
+TIME
+
+/* calculate molecular mass */
+CALC mass
+
+/* now generate the topology */
+GENERATE internal
+
+/* write the minimized coordinates to a file */
+WRITE coord SYBYL "case_9.mol2"
+
+
+END
+!

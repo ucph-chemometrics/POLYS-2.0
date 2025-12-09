@@ -1,0 +1,122 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+   CASE 6: Build a regular heteropolymer (Xanthan) with a relative 
+   large side chain and calculate helical parameters
+
+Supporting literature:
+----------------------
+Engelsen, Cros, Mackie & Pérez,
+A molecular builder for carbohydrates. Application to polysaccharides
+and complex carbohydrates, 
+Biopolymers (1996), 39, 417-433.
+
+Perez, S. and Vergelati, C.
+Int. J. Biol. Macromol., 1987, Vol 9, august
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id XANTHAN
+SET title "Generation of a Xanthan molecules"
+
+/* construct the primary repeat sequence */ 
+/* Several examples in the following:
+PRIMARY [ <bDGlcp> ] 3 (1:4;-90.0;-155.0) STOP
+PRIMARY [ <bDGlcp> ] 9 (1:4;-88.133;-153.179) STOP
+PRIMARY [ <bDGlcp> ] 9 (1:4;-124.556;-188.689) STOP
+PRIMARY [ <bDGlcp> ] 3 (1:6;-160.0;-130.0;-60.0) STOP
+PRIMARY [ <bDGlcp> ] 9 (1:6;-154.160;-130.080;-60.125) STOP
+Initial Xanthan structure:
+PRIMARY 
+[ <bDGlcp>      (1:4;-110.0;60.0)          
+  <bDGlcp>
+ <<bDManp_Pyr>  (1:4;180.0;-150.0)
+  <bDGlcpA>     (1:2;-110.0;70.0)
+  <aDManp_6OAc> (1:3;80.0;130.0)
+  <#2>>  ] 3    (1:4;-20.0;-140.0)
+STOP
+Xanthan N=2:
+Xanthan N=3:
+Xanthan N=4:
+PRIMARY 
+[ <bDGlcp>      (1:4;-111.355;57.243)          
+  <bDGlcp>
+ <<bDManp_Pyr>  (1:4;180.0;-150.0)
+  <bDGlcpA>     (1:2;-110.0;70.0)
+  <aDManp_6OAc> (1:3;80.0;130.0)
+  <#2>>  ] 9    (1:4;-22.753;-141.271)
+STOP
+Initial structure:
+PRIMARY
+[ <bDGlcp>      (1:4; -65.0; 245.0)
+  <aDGlcp>      (1:3; 45.0; 185.0)
+  <bLRhap>
+ <<bDGlcp>      (1:6; -45.0; 100.0; 60.0)
+  <#2>>
+ <<aLRhap>      (1:3; -65.0;  150.0)
+  <#2>>  ] 3    (1:4; 65.0; 220.0)
+STOP
+N=4 structure:
+PRIMARY
+[ <bDGlcp>      (1:4; -64.20395; -113.92219)
+  <aDGlcp>      (1:3; 45.04902; -174.35789)
+  <bLRhap>
+ <<bDGlcp>      (1:6; -45.0; 100.0; 60.0)
+  <#2>>
+ <<aLRhap>      (1:3; -65.0;  150.0)
+  <#2>>  ] 9    (1:4; 68.38730; -139.98888)
+STOP
+Initial structure:
+PRIMARY 
+[ <aDGalpA>     (1:3; 70.0; 85.0)
+  <bLRhap>      (1:3; 70.0; 85.0)
+  <aDGlcp> ] 3  (1:3; 70.0; 85.0) 
+STOP
+N=4 structure:
+PRIMARY 
+[ <aDGalpA>    (1:3; 70.43174; 86.16040)
+  <bLRhap>     (1:3; 70.48234; 86.15596)
+  <aDGlcp> ] 9 (1:3; 74.23651; 85.03006) 
+STOP
+N=3 structure:
+PRIMARY 
+[ <aDGalpA>    (1:3; 71.19660; 84.13978)
+  <bLRhap>     (1:3; 71.04523; 83.81877)
+  <aDGlcp> ] 9 (1:3; 125.81231; 84.70909) 
+STOP
+end of examples */
+PRIMARY 
+[ <bDGlcp>      (1:4;-107.722;64.605)          
+  <bDGlcp>
+ <<bDManp_Pyr>  (1:4;180.0;-150.0)
+  <bDGlcpA>     (1:2;-110.0;70.0)
+  <aDManp_6OAc> (1:3;80.0;130.0)
+  <#2>>  ] 9    (1:4;-15.401;-137.864)
+STOP
+
+/* build the repeat sequence */
+BUILD
+
+/* now generate the topology */ 
+GENERATE internal rotbond 
+
+/* write internal coordinates to output */
+WRITE internal rotbond
+
+/* Rotate about a bond */
+MODIFY torsion O_5 1 C_5 1 C_6 1 O_6 1 phi=-60.0
+CALC torsion O_5 1 C_5 1 C_6 1 O_6 1
+
+/* calculate helical parameters */
+HELIX
+
+/* Optimize helical parameters
+HELIX optimize
+HELIX optimize nfold=2
+HELIX optimize nfold=3
+*/
+
+/* write coordinates to a file */
+WRITE coord SYBYL "case_6.mol2"
+
+END
+!

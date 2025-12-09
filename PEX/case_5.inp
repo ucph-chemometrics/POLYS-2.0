@@ -1,0 +1,36 @@
+$POLYS_DIR/polys << ! 
+/*********************************************************************
+   CASE 5: Build a regular homopolymer (Amylose)
+   Using repeats.
+
+Supporting literature:
+----------------------
+Engelsen, Cros, Mackie & Pérez,
+A molecular builder for carbohydrates. Application to polysaccharides
+and complex carbohydrates, 
+Biopolymers (1996), 39, 417-433.
+
+Damager, Engelsen, Blennow, Møller & Motawia, 
+First principles insight into the alpha-glucan structures of starch: 
+Their synthesis, conformation and hydration, 
+Chemical Reviews (2010), 110(4), 2049-2080.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id AMYLOSE
+SET title "A regular homopolymer"
+
+/* Build the structure */
+PRIMARY
+ [<aDGlc_GG>] 30 (1:4; 92.0; -142.0)      
+STOP
+BUILD
+
+/* generate molecular topology */
+GENERATE internal
+
+/* write the minimized coordinates to a file */
+WRITE coord SYBYL "case_5.mol2"
+
+END
+!

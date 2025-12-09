@@ -1,0 +1,47 @@
+$POLYS_DIR/polys << ! 
+/*********************************************************************
+   CASE 54: Build two interlinked  amylopectin helices
+
+Supporting literature:
+----------------------
+O’Sullivan & Pérez, Starch Modelling: The Relationship Between Internal 
+Chain Length and Crystallinity. 
+Biopolymers (1999), 50, 381-390
+
+Damager, Engelsen, Blennow, Møller & Motawia, 
+First principles insight into the alpha-glucan structures of starch: 
+Their synthesis, conformation and hydration, 
+Chemical Reviews (2010), 110(4), 2049-2080.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id OSULLIVAN
+SET title "Two interlinked amylopectin doublehelices"
+
+/* Build the structure */
+PRIMARY
+ [<aDGlcpGG>]  11 (1:4;  92.0; -142.0)         /*1:11*/
+ <aDGlcpGG>       (1:4;  92.9; -155.2)         /*12 L1*/
+ <aDGlcpGG>       (1:4;  56.8; -154.6)         /*13 L2*/
+ <aDGlcpGG>       (1:4; 120.1; -109.3)         /*14 L3*/
+ <aDGlcpGG>       (1:4;  60.8; -153.6)         /*15 L4*/
+ [<aDGlcpGG>]   5 (1:4;  92.0; -142.0)         /*16:20 16-branch*/
+ <[<aDGlcpGG>] 11 (1:4;  92.0; -142.0)         /*21:31*/
+ <aDGlcpGG>       (1:4;  94.9; -166.0)         /*32 S1*/
+ <aDGlcpGG>       (1:4; 104.9; -142.5)         /*33 S2*/
+ <aDGlcpGG>       (1:6;  83.2;   99.8;  -56.1) /*34 1-6*/
+<#16>>
+STOP
+BUILD
+
+/* Generate the molecular topology inclusive rotatable bonds */
+GENERATE internal rotbond
+
+/* calculate the molecular mass */
+CALC mass
+
+/* write the minimized coordinates to a file */
+WRITE coord SYBYL "case_56.mol2"
+
+END
+!

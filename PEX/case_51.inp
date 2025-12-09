@@ -1,0 +1,37 @@
+$POLYS_DIR/polys << ! 
+/*********************************************************************
+   CASE 51: Build a regular homopolymer (Amylose)
+   First optimize the helical parameters
+
+Supporting literature:
+----------------------
+Engelsen, Cros, Mackie & Pérez,
+A molecular builder for carbohydrates. Application to polysaccharides
+and complex carbohydrates, 
+Biopolymers (1996), 39, 417-433.
+
+Damager, Engelsen, Blennow, Møller & Motawia, 
+First principles insight into the alpha-glucan structures of starch: 
+Their synthesis, conformation and hydration, 
+Chemical Reviews (2010), 110(4), 2049-2080.
+*********************************************************************/
+SET id AMYLOSEREPEAT
+SET title "Three replicates of the amylose helix repeat"
+
+/* Build the structure */
+PRIMARY
+ [<aDGlcpGG>] 3 (1:4; 92.0; -142.0)      
+STOP
+BUILD
+
+/* Generate the molecular topology including rotatable bonds */
+GENERATE internal rotbond
+
+/* Calculate and optimize helix parameters */
+HELIX optimize nfold=6
+
+/* write the minimized coordinates to a file */
+WRITE coord SYBYL "case_51.mol2"
+
+END
+!

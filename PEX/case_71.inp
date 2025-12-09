@@ -1,0 +1,46 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+   CASE 71: This is an example input file building an oligo-mannose type 
+   of the N-Glycan. In this case some linkages will be Monte Carlo 
+   generated from linkage information in DIBANK
+
+Supporting literature:
+----------------------
+Engelsen, Cros, Mackie & Pérez,
+A molecular builder for carbohydrates. Application to polysaccharides
+and complex carbohydrates, 
+Biopolymers (1996), 39, 417-433.
+
+Imberty, Gerber, Tran and Pérez
+Glycoconjugate J (1990) 7:27-54
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id MCOMANP
+SET title "Monte Carlo generated Oligo-mannose"
+SET ranseed 21002
+/* SET debug */
+
+/* then build the polysaccharide */
+PRIMARY
+<aDManp>      (1:3; "aman13man")             /*1*/
+<aDManp>      (1:6;  70.9; -179.5; -66.2)    /*2*/ 
+<bDManp>      (1:4; -75.0; -111.6)           /*3*/
+<bDGlcpNAc>   (1:4; -85.0; -105.0)           /*4*/
+<bDGlcpNAc>                                  /*5*/ 
+<<aDManp>     (1:6;  67.4;  179.2; -66.6)    /*6*/
+ <#2>>
+<<aDManp>     (1:2;  94.7;  162.8)           /*7*/ 
+<aDManp>      (1:3; "aman13man")             /*8*/
+ <#3>>
+STOP
+BUILD 
+
+/* now generate the topology */
+GENERATE internal
+
+/* write the minimized coordinates in SYBYL format to a file */
+WRITE coord SYBYL "case_71.mol2"
+
+END
+!

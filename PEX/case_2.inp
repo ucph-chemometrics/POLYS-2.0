@@ -1,0 +1,39 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+  CASE 2: Build a branched trisaccharide               
+
+Supporting literature:
+----------------------
+Hansen, Larsen, Motawia, Blennow, Spraul, Dvortzak & Engelsen, 
+Structure and hydration of the amylopectin trisaccharide building blocks – 
+Synthesis, NMR and molecular dynamics, 
+Biopolymers (2008), 89 (12), 1179-1193.
+
+Damager, Engelsen, Blennow, Møller & Motawia, 
+First principles insight into the alpha-glucan structures of starch: 
+Their synthesis, conformation and hydration, 
+Chemical Reviews (2010), 110(4), 2049-2080.
+*********************************************************************/
+INIT
+SET id FORKOSE
+SET title "Build a trisaccharide"
+
+/* Describe the primary structure of the trisaccharide */
+PRIMARY
+ <aDGlcpGG> (1:4; 92.0; -142.0)       /*1*/
+ <aDGlcp_OMe>                         /*3*/
+<<ADGlcpGG> (1:6; 71.4; 165.2; 75.7)  /*5*/
+<#2>>
+STOP
+
+/* Build the trisaccharide */
+BUILD
+
+/* Generate the internal coordinates */
+GENERATE internal
+
+/* Save the coordinates in SYBYL format */ 
+WRITE coord SYBYL "case_2.mol2"
+
+END
+!

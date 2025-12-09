@@ -1,0 +1,38 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+  CASE 1: Maltose. Build a disaccharide    
+
+Supporting literature:
+----------------------
+Corzana, Motawia, Hervé du Penhoat, Pérez, Tscampel, Woods & Engelsen, 
+A hydration study of (1->4) and (1->6) linked alpha-glucans by comparative 
+10 ns molecular dynamics simulations and 500 MHz NMR, 
+Journal of Computational Chemistry (2004), 25(4), 573-586.
+
+I. Damager, S.B. Engelsen, A. Blennow, B.L. Møller & M.S. Motawia, 
+First principles insight into the alpha-glucan structures of starch: 
+Their synthesis, conformation and hydration, 
+Chemical Reviews (2010), 110(4), 2049-2080.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET id MALTOSE
+SET title "Build a disaccharide"
+
+/* Describe the primary structure of the disaccharide */
+PRIMARY
+ <aDGlcpGG> (1:4; 92.0; -142.0)       /*1*/
+ <aDGlcpGG>                           /*2*/
+STOP
+
+/* Build the disaccharide */
+BUILD
+
+/* Generate the internal coordinates */
+GENERATE internal
+
+/* Save the coordinates in SYBYL format */ 
+WRITE coord SYBYL "case_1.mol2"
+
+END
+!

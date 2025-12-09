@@ -1,0 +1,5 @@
+repo: 2eeaa82d65765c4a67bfb2b468a70aad4e1620b9
+node: 7c76d53dc80182ad7b92d2170aa3e7ee5a7e2fd8
+branch: default
+latesttag: null
+latesttagdistance: 145

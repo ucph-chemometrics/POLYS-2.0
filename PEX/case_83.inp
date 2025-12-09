@@ -1,0 +1,49 @@
+$POLYS_DIR/polys << !
+/*********************************************************************
+   CASE 83: PECTIN MODEL III: Arabinogalactan type I
+
+Supporting literature:
+----------------------
+Engelsen, Cros, Mackie & Pérez,
+A molecular builder for carbohydrates. Application to polysaccharides
+and complex carbohydrates, 
+Biopolymers (1996), 39, 417-433.
+*********************************************************************/
+/* initialize datastructures and set variables to default values */
+INIT
+SET title "Pectin arabinogalactan"
+SET id pectin3
+
+/* then build the polysaccharide */
+PRIMARY 
+[ <aDGalpA>     (1:4;80.0;100.0) ] 16  (1:4;80.0;100.0)
+[ <aDGalpA>     (1:2;80.0;190.0)
+  <aLRhap>      (1:4;-80.0;150.0)
+ <<bDGalp>      (1:4;290.0;150.0)
+  <bDGalp>      (1:4;290.0;150.0)
+  <bDGalp>      (1:4;290.0;150.0)
+  <bDGalp>      (1:4;250.0;160.0)
+  <#18>>
+ <<aLAraf>      (1:3;270.0;190.0)
+  <#21>>
+ <<aLAraf>      (1:5;250.0;180.0;-60.0)
+  <aLAraf>      (1:5;250.0;180.0;-60.0)
+  <aLAraf>      (1:5;250.0;180.0;-60.0)
+  <aLAraf>      (1:3;270.0;190.0)
+  <#20>>   
+ <<aLAraf>      (1:3;280.0;160.0)
+  <#25>>   ] 5  (1:4;-80.0;150.0)
+[ <aDGalpA>     (1:4;100.0;160.0) ] 4 (1:4;80.0;100.0)
+[ <aDGalpA_OMe> (1:4;100.0;160.0) ] 10 (1:4;80.0;100.0)
+[ <aDGalpA>     (1:4;100.0;160.0) ] 3 (1:4;80.0;100.0)
+STOP
+BUILD
+
+/* now generate the topology */
+GENERATE internal
+
+/* write the minimized coordinates to a file */
+WRITE coord SYBYL "case_83.mol2"
+
+END
+!
